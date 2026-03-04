@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: chika-chika
+    runtime: node
+    buildCommand: cd allimi-frontend && npm install && npm run build && cd ../allimi-backend && npm install
+    startCommand: cd allimi-backend && node server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: SERVER_URL
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: KAKAO_CLIENT_ID
+        sync: false
+      - key: KAKAO_CLIENT_SECRET
+        sync: false
